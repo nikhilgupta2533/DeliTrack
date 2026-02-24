@@ -10,9 +10,12 @@ import Home from './pages/customer/Home';
 import RestaurantDetails from './pages/customer/RestaurantDetails';
 import Checkout from './pages/customer/Checkout';
 import OrderConfirmation from './pages/customer/OrderConfirmation';
-
-// Mock components for now based on Plan routing
-const Dashboard = () => <div className="p-4">Dashboard - Protected</div>;
+import OwnerDashboard from './pages/owner/OwnerDashboard';
+import RestaurantSetup from './pages/owner/RestaurantSetup';
+import MenuManager from './pages/owner/MenuManager';
+import OrderManager from './pages/owner/OrderManager';
+import DeliveryDashboard from './pages/delivery/DeliveryDashboard';
+import AdminDashboard from './pages/admin/AdminDashboard';
 
 function App() {
   return (
@@ -45,8 +48,48 @@ function App() {
             <Route
               path="/dashboard"
               element={
-                <ProtectedRoute allowedRoles={['ROLE_OWNER', 'ROLE_CUSTOMER', 'ROLE_USER']}>
-                  <Dashboard />
+                <ProtectedRoute allowedRoles={['ROLE_OWNER']}>
+                  <OwnerDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/owner/setup"
+              element={
+                <ProtectedRoute allowedRoles={['ROLE_OWNER']}>
+                  <RestaurantSetup />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/owner/menu"
+              element={
+                <ProtectedRoute allowedRoles={['ROLE_OWNER']}>
+                  <MenuManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/owner/orders"
+              element={
+                <ProtectedRoute allowedRoles={['ROLE_OWNER']}>
+                  <OrderManager />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/deliveries"
+              element={
+                <ProtectedRoute allowedRoles={['ROLE_DELIVERY']}>
+                  <DeliveryDashboard />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute allowedRoles={['ROLE_ADMIN']}>
+                  <AdminDashboard />
                 </ProtectedRoute>
               }
             />

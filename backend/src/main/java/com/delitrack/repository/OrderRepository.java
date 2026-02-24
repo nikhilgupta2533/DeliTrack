@@ -13,4 +13,9 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     Page<Order> findByRestaurantId(Long restaurantId, Pageable pageable);
 
     Page<Order> findByDeliveryPartnerId(Long deliveryPartnerId, Pageable pageable);
+
+    Page<Order> findByStatus(Order.OrderStatus status, Pageable pageable);
+
+    @org.springframework.data.jpa.repository.Query("SELECT COALESCE(SUM(o.totalAmount), 0) FROM Order o WHERE o.status = 'DELIVERED'")
+    Double sumTotalRevenue();
 }

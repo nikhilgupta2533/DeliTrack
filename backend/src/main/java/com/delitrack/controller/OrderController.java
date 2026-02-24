@@ -22,6 +22,12 @@ public class OrderController {
     @Autowired
     private PaymentService paymentService;
 
+    @GetMapping("/{id}")
+    @PreAuthorize("isAuthenticated()")
+    public ResponseEntity<OrderDTO> getOrderById(@PathVariable Long id) {
+        return ResponseEntity.ok(orderService.getOrderById(id));
+    }
+
     // customer routes
     @GetMapping("/customer/{customerId}")
     @PreAuthorize("hasRole('CUSTOMER') or hasRole('ADMIN')")
@@ -34,6 +40,19 @@ public class OrderController {
     @PreAuthorize("hasRole('OWNER') or hasRole('ADMIN')")
     public ResponseEntity<Page<OrderDTO>> getRestaurantOrders(@PathVariable Long restaurantId, Pageable pageable) {
         return ResponseEntity.ok(orderService.getRestaurantOrders(restaurantId, pageable));
+    }
+
+    // delivery routes
+    @GetMapping("/available")
+    @PreAuthorize("hasRole('DELIVERY') or hasRole('ADMIN')")
+    public ResponseEntity<Page<OrderDTO>> getAvailableOrders(Pageable pageable) {
+        return ResponseEntity.ok(orderService.getAvailableOrders(pageable));
+    }
+
+    @GetMapping("/delivery/{deliveryId}")
+    @PreAuthorize("hasRole('DELIVERY') or hasRole('ADMIN')")
+    public ResponseEntity<Page<OrderDTO>> getDeliveryOrders(@PathVariable Long deliveryId, Pageable pageable) {
+        return ResponseEntity.ok(orderService.getDeliveryOrders(deliveryId, pageable));
     }
 
     // status update endpoints

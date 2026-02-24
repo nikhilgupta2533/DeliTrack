@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-> **Current Phase**: 4
+> **Current Phase**: 5
 > **Milestone**: v1.0
 
 ## Must-Haves (from SPEC)
@@ -8,8 +8,8 @@
 - [x] Restaurant & Menu Management
 - [x] Customer Order Flow & Payment Simulation
 - [x] Real-time Order Tracking
-- [ ] Delivery Partner Controls
-- [ ] Admin Analytics Dashboard
+- [x] Delivery Partner Controls
+- [x] Admin Analytics Dashboard
 - [ ] Free-tier Deployment Pipeline
 
 ## Phases
@@ -31,7 +31,7 @@
 **Objective**: Build React (+Vite) app, implement authentication via JWT context, browse lists, build local cart features, and submit Orders.ing experience.
 
 ### Phase 5: Owner, Partner & Admin Dashboards
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Implement specialized interfaces for Restaurant Owners, Delivery Partners, and Admin Analytics (Chart.js).
 
 ### Phase 6: Testing & Deployment

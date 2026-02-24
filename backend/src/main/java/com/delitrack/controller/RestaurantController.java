@@ -55,6 +55,12 @@ public class RestaurantController {
         return ResponseEntity.ok(restaurantService.createRestaurant(restaurantDTO));
     }
 
+    @GetMapping("/owner/{ownerId}")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<List<RestaurantDTO>> getRestaurantsByOwner(@PathVariable Long ownerId) {
+        return ResponseEntity.ok(restaurantService.getRestaurantsByOwner(ownerId));
+    }
+
     @PostMapping("/{id}/menu")
     @PreAuthorize("hasRole('OWNER')")
     public ResponseEntity<MenuItemDTO> addMenuItem(@PathVariable Long id, @RequestBody MenuItemDTO menuItemDTO) {

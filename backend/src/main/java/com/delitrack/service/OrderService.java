@@ -21,6 +21,12 @@ public class OrderService {
     @Autowired
     private OrderTrackingService orderTrackingService;
 
+    public OrderDTO getOrderById(Long id) {
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Order not found: " + id));
+        return orderMapper.toDto(order);
+    }
+
     public Page<OrderDTO> getCustomerOrders(Long customerId, Pageable pageable) {
         Page<Order> orders = orderRepository.findByCustomerId(customerId, pageable);
         return orders.map(orderMapper::toDto);
@@ -33,6 +39,11 @@ public class OrderService {
 
     public Page<OrderDTO> getDeliveryOrders(Long deliveryPartnerId, Pageable pageable) {
         Page<Order> orders = orderRepository.findByDeliveryPartnerId(deliveryPartnerId, pageable);
+        return orders.map(orderMapper::toDto);
+    }
+
+    public Page<OrderDTO> getAvailableOrders(Pageable pageable) {
+        Page<Order> orders = orderRepository.findByStatus(Order.OrderStatus.READY_FOR_PICKUP, pageable);
         return orders.map(orderMapper::toDto);
     }
 
