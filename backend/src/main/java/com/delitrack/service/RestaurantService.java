@@ -7,6 +7,8 @@ import com.delitrack.repository.RestaurantRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.cache.annotation.Cacheable;
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -30,6 +32,7 @@ public class RestaurantService {
         return restaurants.map(restaurantMapper::toDto);
     }
 
+    @Cacheable(value = "restaurants", key = "#id")
     public RestaurantDTO getRestaurantById(Long id) {
         Restaurant restaurant = restaurantRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Restaurant not found with id: " + id));
@@ -41,6 +44,7 @@ public class RestaurantService {
         return restaurantMapper.toDtoList(restaurants);
     }
 
+    @CacheEvict(value = "restaurants", allEntries = true)
     public RestaurantDTO createRestaurant(RestaurantDTO restaurantDTO) {
         Restaurant restaurant = restaurantMapper.toEntity(restaurantDTO);
         Restaurant savedRestaurant = restaurantRepository.save(restaurant);
