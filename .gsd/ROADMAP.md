@@ -1,12 +1,12 @@
 # ROADMAP.md
 
-> **Current Phase**: 1
+> **Current Phase**: 2
 > **Milestone**: v1.0
 
 ## Must-Haves (from SPEC)
-- [ ] Authentication & User Management
-- [ ] Restaurant & Menu Management
-- [ ] Customer Order Flow & Payment Simulation
+- [x] Authentication & User Management
+- [x] Restaurant & Menu Management
+- [x] Customer Order Flow & Payment Simulation
 - [ ] Real-time Order Tracking
 - [ ] Delivery Partner Controls
 - [ ] Admin Analytics Dashboard
@@ -19,7 +19,7 @@
 **Objective**: Setup Spring Boot project, database schema, entity modeling, and JWT authentication.
 
 ### Phase 2: Core Logistics & Entities
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Implement Restaurant, Menu Items, Orders, and Payment backend services with DTOs and clean architecture.
 
 ### Phase 3: Advanced Backend Features

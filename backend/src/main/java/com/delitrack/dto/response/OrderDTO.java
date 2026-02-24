@@ -4,7 +4,7 @@ import com.delitrack.entity.Order;
 import com.delitrack.entity.Payment;
 import lombok.Data;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
@@ -16,7 +16,7 @@ public class OrderDTO {
     private Long deliveryAddressId;
     private Double totalAmount;
     private Order.OrderStatus status;
-    private Date createdAt;
+    private LocalDateTime createdAt;
 
     // Payment specific elements from joined structure
     private Payment.PaymentStatus paymentStatus;
