@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-> **Current Phase**: 3
+> **Current Phase**: 4
 > **Milestone**: v1.0
 
 ## Must-Haves (from SPEC)
@@ -27,8 +27,8 @@
 **Objective**: Integrate Redis caching, WebSockets for real-time tracking, Logback, Bucket4j rate limiting, and exception handling.
 
 ### Phase 4: Frontend Foundation & Customer Flow
-**Status**: ⬜ Not Started
-**Objective**: Setup React/Vite/Tailwind, Axios configurations, Authentication UI, browsing, and ordering experience.
+**Status**: ✅ Complete
+**Objective**: Build React (+Vite) app, implement authentication via JWT context, browse lists, build local cart features, and submit Orders.ing experience.
 
 ### Phase 5: Owner, Partner & Admin Dashboards
 **Status**: ⬜ Not Started
