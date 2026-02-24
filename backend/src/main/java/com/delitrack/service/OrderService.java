@@ -18,6 +18,9 @@ public class OrderService {
     @Autowired
     private OrderMapper orderMapper;
 
+    @Autowired
+    private OrderTrackingService orderTrackingService;
+
     public Page<OrderDTO> getCustomerOrders(Long customerId, Pageable pageable) {
         Page<Order> orders = orderRepository.findByCustomerId(customerId, pageable);
         return orders.map(orderMapper::toDto);
@@ -38,6 +41,8 @@ public class OrderService {
                 .orElseThrow(() -> new RuntimeException("Order not found: " + orderId));
 
         order.setStatus(status);
-        return orderMapper.toDto(orderRepository.save(order));
+        OrderDTO orderDTO = orderMapper.toDto(orderRepository.save(order));
+        orderTrackingService.broadcastOrderStatus(orderDTO);
+        return orderDTO;
     }
 }
