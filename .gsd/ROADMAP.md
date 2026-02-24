@@ -1,13 +1,13 @@
 # ROADMAP.md
 
-> **Current Phase**: 2
+> **Current Phase**: 3
 > **Milestone**: v1.0
 
 ## Must-Haves (from SPEC)
 - [x] Authentication & User Management
 - [x] Restaurant & Menu Management
 - [x] Customer Order Flow & Payment Simulation
-- [ ] Real-time Order Tracking
+- [x] Real-time Order Tracking
 - [ ] Delivery Partner Controls
 - [ ] Admin Analytics Dashboard
 - [ ] Free-tier Deployment Pipeline
@@ -23,7 +23,7 @@
 **Objective**: Implement Restaurant, Menu Items, Orders, and Payment backend services with DTOs and clean architecture.
 
 ### Phase 3: Advanced Backend Features
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Integrate Redis caching, WebSockets for real-time tracking, Logback, Bucket4j rate limiting, and exception handling.
 
 ### Phase 4: Frontend Foundation & Customer Flow

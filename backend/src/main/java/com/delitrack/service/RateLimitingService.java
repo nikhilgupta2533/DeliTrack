@@ -2,7 +2,6 @@ package com.delitrack.service;
 
 import io.github.bucket4j.Bandwidth;
 import io.github.bucket4j.Bucket;
-import io.github.bucket4j.Refill;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -20,8 +19,10 @@ public class RateLimitingService {
 
     private Bucket newBucket(String key) {
         // 50 requests per minute
-        Refill refill = Refill.intervally(50, Duration.ofMinutes(1));
-        Bandwidth limit = Bandwidth.classic(50, refill);
+        Bandwidth limit = Bandwidth.builder()
+                .capacity(50)
+                .refillGreedy(50, Duration.ofMinutes(1))
+                .build();
         return Bucket.builder()
                 .addLimit(limit)
                 .build();
