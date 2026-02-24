@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-> **Current Phase**: Not started
+> **Current Phase**: 1
 > **Milestone**: v1.0
 
 ## Must-Haves (from SPEC)
@@ -15,7 +15,7 @@
 ## Phases
 
 ### Phase 1: Database & Backend Foundation
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Setup Spring Boot project, database schema, entity modeling, and JWT authentication.
 
 ### Phase 2: Core Logistics & Entities
