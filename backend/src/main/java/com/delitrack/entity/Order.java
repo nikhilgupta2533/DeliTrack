@@ -57,13 +57,4 @@ public class Order {
     @ToString.Exclude
     private Address deliveryAddress;
 
-    public enum OrderStatus {
-        PENDING,
-        ACCEPTED,
-        PREPARING,
-        READY_FOR_PICKUP,
-        OUT_FOR_DELIVERY,
-        DELIVERED,
-        CANCELLED
-    }
 }

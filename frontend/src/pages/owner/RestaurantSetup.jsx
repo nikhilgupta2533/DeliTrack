@@ -14,7 +14,7 @@ const RestaurantSetup = () => {
         description: '',
         category: '',
         imageUrl: '',
-        isActive: true
+        active: true
     });
 
     const handleChange = (e) => {

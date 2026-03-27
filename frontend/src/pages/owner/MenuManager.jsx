@@ -12,9 +12,10 @@ const MenuManager = () => {
     const [formData, setFormData] = useState({
         name: '',
         description: '',
+        category: '',
         price: '',
         imageUrl: '',
-        isAvailable: true
+        active: true
     });
     const [isAdding, setIsAdding] = useState(false);
 
@@ -59,7 +60,7 @@ const MenuManager = () => {
             };
             const response = await api.post(`/restaurants/${restaurant.id}/menu`, payload);
             setMenuItems([...menuItems, response.data]);
-            setFormData({ name: '', description: '', price: '', imageUrl: '', isAvailable: true });
+            setFormData({ name: '', description: '', category: '', price: '', imageUrl: '', active: true });
         } catch (err) {
             alert(err.response?.data?.message || 'Failed to add item');
         } finally {
@@ -101,6 +102,10 @@ const MenuManager = () => {
                                 <textarea name="description" rows="2" value={formData.description} onChange={handleChange} className="w-full border p-2 rounded focus:ring-2 focus:ring-orange-500 outline-none" placeholder="Delicious ingredients..."></textarea>
                             </div>
                             <div>
+                                <label className="block text-sm text-gray-700 font-medium mb-1">Category *</label>
+                                <input type="text" name="category" required value={formData.category} onChange={handleChange} className="w-full border p-2 rounded focus:ring-2 focus:ring-orange-500 outline-none" placeholder="e.g. Starters, Mains" />
+                            </div>
+                            <div>
                                 <label className="block text-sm text-gray-700 font-medium mb-1">Price ($) *</label>
                                 <input type="number" step="0.01" min="0" name="price" required value={formData.price} onChange={handleChange} className="w-full border p-2 rounded focus:ring-2 focus:ring-orange-500 outline-none" placeholder="0.00" />
                             </div>
@@ -109,7 +114,7 @@ const MenuManager = () => {
                                 <input type="url" name="imageUrl" value={formData.imageUrl} onChange={handleChange} className="w-full border p-2 rounded focus:ring-2 focus:ring-orange-500 outline-none" placeholder="https://..." />
                             </div>
                             <div className="flex items-center">
-                                <input type="checkbox" name="isAvailable" checked={formData.isAvailable} onChange={handleChange} className="mr-2 h-4 w-4 text-orange-600" />
+                                <input type="checkbox" name="active" checked={formData.active} onChange={handleChange} className="mr-2 h-4 w-4 text-orange-600" />
                                 <label className="text-sm text-gray-700 font-medium">Available for order</label>
                             </div>
                             <button type="submit" disabled={isAdding} className="w-full bg-orange-600 text-white font-bold py-2 rounded hover:bg-orange-700 transition">
@@ -151,7 +156,7 @@ const MenuManager = () => {
                                                 ${item.price.toFixed(2)}
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap">
-                                                {item.isAvailable ? (
+                                                {item.active ? (
                                                     <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Active</span>
                                                 ) : (
                                                     <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Inactive</span>

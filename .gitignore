@@ -1,0 +1,27 @@
+# Java/Maven
+target/
+*.class
+*.log
+logs/
+.mvn/wrapper/maven-wrapper.jar
+
+# Node.js
+node_modules/
+dist/
+build/
+
+# Secrets and sensitive files
+token.json
+*.env
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.bak

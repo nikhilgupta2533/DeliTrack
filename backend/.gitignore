@@ -4,6 +4,15 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+# Local logs / outputs
+logs/
+*.log
+build_*.log
+mvn_output*.txt
+mvn_output*.log
+test_results*.txt
+final_test_results*.txt
+
 ### STS ###
 .apt_generated
 .classpath

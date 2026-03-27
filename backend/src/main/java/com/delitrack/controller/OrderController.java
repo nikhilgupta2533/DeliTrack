@@ -1,5 +1,6 @@
 package com.delitrack.controller;
 
+import com.delitrack.dto.request.CreateOrderRequest;
 import com.delitrack.dto.response.OrderDTO;
 import com.delitrack.entity.Order;
 import com.delitrack.service.OrderService;
@@ -10,6 +11,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
+import com.delitrack.entity.OrderStatus; // Added this import
 
 @CrossOrigin(origins = "*", maxAge = 3600)
 @RestController
@@ -21,6 +23,12 @@ public class OrderController {
 
     @Autowired
     private PaymentService paymentService;
+
+    @PostMapping
+    @PreAuthorize("hasRole('CUSTOMER')")
+    public ResponseEntity<OrderDTO> createOrder(@RequestBody CreateOrderRequest request) {
+        return ResponseEntity.ok(orderService.createOrder(request));
+    }
 
     @GetMapping("/{id}")
     @PreAuthorize("isAuthenticated()")
@@ -59,7 +67,16 @@ public class OrderController {
     @PutMapping("/{orderId}/status")
     @PreAuthorize("hasRole('OWNER') or hasRole('DELIVERY') or hasRole('ADMIN')")
     public ResponseEntity<OrderDTO> updateOrderStatus(@PathVariable Long orderId,
-            @RequestParam Order.OrderStatus status) {
-        return ResponseEntity.ok(orderService.updateOrderStatus(orderId, status));
+            @RequestParam com.delitrack.entity.OrderStatus status,
+            org.springframework.security.core.Authentication authentication) {
+        try {
+            com.delitrack.security.UserDetailsImpl userDetails = (com.delitrack.security.UserDetailsImpl) authentication
+                    .getPrincipal();
+            return ResponseEntity.ok(orderService.updateOrderStatus(orderId, status, userDetails.getEmail()));
+        } catch (Exception e) {
+            System.err.println("UPDATE STATUS ERROR: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
     }
 }

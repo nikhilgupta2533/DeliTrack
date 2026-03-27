@@ -65,7 +65,7 @@ const OwnerDashboard = () => {
                 <p className="text-gray-600 mb-4">{restaurant.description}</p>
                 <div className="flex gap-4">
                     {restaurant.category && <span className="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm font-medium">{restaurant.category}</span>}
-                    {restaurant.isActive ?
+                    {restaurant.active ?
                         <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium flex items-center"><span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>Active</span> :
                         <span className="bg-red-100 text-red-800 px-3 py-1 rounded-full text-sm font-medium flex items-center"><span className="w-2 h-2 bg-red-500 rounded-full mr-2"></span>Inactive</span>
                     }
